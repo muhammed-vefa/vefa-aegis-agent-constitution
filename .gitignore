@@ -1,0 +1,4 @@
+# Antigravity General Memory Ignore
+knowledge.lock
+*.tmp
+temp/

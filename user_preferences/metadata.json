@@ -1,0 +1,11 @@
+{
+  "summary": "User prefers all communication to be strictly in Turkish unless explicitly specified otherwise.",
+  "created_at": "2026-04-22T09:41:00+03:00",
+  "updated_at": "2026-04-22T09:41:00+03:00",
+  "references": [
+    "Conversation ID: 9c8dca9d-81a7-444d-b6e6-c8bf45ba40b0"
+  ],
+  "artifact_paths": [
+    "preferences.md"
+  ]
+}

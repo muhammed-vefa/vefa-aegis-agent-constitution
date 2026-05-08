@@ -1,0 +1,10 @@
+{
+  "title": "Operational Workflow & Permissions Policy",
+  "summary": "User prefers a streamlined permission model: Ask for approval only once per session/file when working within the primary project directory. Once granted, subsequent file access or commands within that same directory should proceed without repeated confirmation. Explicit approval is still required when moving outside the project scope or working directory.",
+  "created": "2026-04-17T13:10:00Z",
+  "updated": "2026-04-17T13:10:00Z",
+  "references": [
+    "Conversation e29b4c04-0182-4894-9137-bdc025b8d5e8"
+  ],
+  "tags": ["workflow", "permissions", "automation", "efficiency"]
+}

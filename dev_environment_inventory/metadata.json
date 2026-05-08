@@ -1,0 +1,12 @@
+{
+  "title": "Development Environment Inventory & Recovery System",
+  "summary": "Complete inventory of all development libraries, tools, and software installed on the user's system after a clean Windows image. Includes Python pip packages, system tools (Notepad++, Git), and general software. A system state snapshot is at D:\\Drive'ım\\AntigravityWorkspace\\SystemMemory\\. NEW WORKFLOW RULE: For every future project, ALWAYS implement a self-bootstrapping script. Instead of manual setup scripts, embed prerequisite checks (for Python, Winget packages, PIP dependencies) directly at the top of the main application script. If anything is missing, the script must auto-install it and immediately continue execution.",
+  "created": "2026-04-03T12:14:00Z",
+  "updated": "2026-04-03T16:56:00Z",
+  "references": [
+    "C:\\Users\\MUHAMMED-VEFA-IS\\.gemini\\antigravity\\scratch\\dev_inventory.json",
+    "C:\\Users\\MUHAMMED-VEFA-IS\\.gemini\\antigravity\\scratch\\dev_inventory.txt",
+    "D:\\Drive'ım\\AntigravityWorkspace\\SystemMemory\\MASTER_RECOVERY_SYSTEM.ps1"
+  ],
+  "tags": ["environment", "libraries", "recovery", "cross-pc", "pip", "winget"]
+}
