@@ -2,7 +2,7 @@
   "title": "IT Inventory System Core Logic & Patterns",
   "summary": "Specific implementation patterns for search algorithm (AND/OR hybrid), CUPS 2.2 management (Wizard simulation), and UI UX standards (Search X button).",
   "created_at": "2026-05-04T12:47:00Z",
-  "updated_at": "2026-05-04T12:47:00Z",
-  "keywords": ["search", "cups", "inventory", "batch search", "printer"],
-  "references": ["DOCS_DEVELOPMENT.md"]
+  "updated_at": "2026-06-01T12:30:00Z",
+  "keywords": ["search", "cups", "inventory", "batch search", "printer", "history", "errors"],
+  "references": ["DOCS_DEVELOPMENT.md", "HAFIZA.md"]
 }
