@@ -134,6 +134,39 @@ mahal_kodu, keyos_mahal, sahada, depo, arizali, mahalsiz, kurulum_bekliyor, seri
 - `location_code` ortak lokasyon anahtarıdır.
 - `mahal_list.location_code -> location_name / phone_number` eşleşmesi kullanılacaktır.
 
+**Nihai Veritabanı Şeması (Ortak ve Sabit İzleme Kolonları Dahil):**
+Tüm tablolarda izleme, denetim ve mantıksal silme amacıyla şu 6 sütun zorunlu olarak yer alır:
+- `created_at` (Oluşturulma Tarihi)
+- `last_edit_date` (Son Düzenleme Tarihi)
+- `last_edit_user` (Son Düzenleyen Kullanıcı)
+- `is_deleted` (Silinmiş Bayrağı - Soft Delete)
+- `archive_date` (Arşivlenme Tarihi)
+- `deleted_at` (Silinme Tarihi)
+
+Tablo listesi ve özel sütunları:
+1. **audit_logs**: id, timestamp, table_name, record_id, record_label, field_name, old_value, new_value, changed_by, display_name, client_ip, client_mac
+2. **pcs**: id, pc_no, location_code, keyos_location, on_field, warehouse, is_faulty, without_location, pending_installation, ip, mac, connected_printers, pc_serial, monitor_serial, monitor2_serial, windows, keyos, rdp, pr6900, pr5200, pr8690, by_serial, bo_serial, scanner_serial, description, last_counted_at, counted_by, hostname, device_type, hostname_mismatch
+3. **queing_machines**: id, pc_no, location_code, on_field, warehouse, is_faulty, without_location, pending_installation, ip, mac, serial_no
+4. **tablets**: id, pc_no, location_code, on_field, warehouse, is_faulty, without_location, pending_installation, ip, mac, serial_no, assigned_to, phone, title, unit
+5. **technical_notes**: id, title, content, requires_user, user_name, image_path
+6. **closure_notes**: id, title, content, requires_user, user_name, image_path
+7. **troubleshooting_notes**: id, title, content, requires_user, user_name, image_path
+8. **monitors**: id, name, location_code, on_field, warehouse, is_faulty, without_location, in_service, model, serial_no, mac, assigned_to, notes, status
+9. **printers**: id, pr_no, model, serial_no, mac, ip, location_code, cups_location, on_field, warehouse, is_faulty, without_location, in_service
+10. **barcode_printers**: id, name, serial_no, status, pc_no
+11. **barcode_readers**: id, name, serial_no, status, pc_no
+12. **scanners**: id, name, model, serial_no, status, pc_no
+13. **printer_service**: id, pr_no, sla_no, serial_no, mac, location_code, model, acquisition_date, sent_date, return_date, fault_description, has_substitute, substitute_pr_no, status, user_name
+14. **shared_areas**: id, name, path, username, password
+15. **printer_service_history**: id, pr_no, location_code, serial_no, fault_description, status, sent_date, return_date
+16. **depot_items**: id, category, name, critical_stock, current_stock, unit, description, field_stock, faulty_stock, lost_stock, total_stock
+17. **consumable_items**: id, category, name, critical_stock, current_stock, unit, description, field_stock, total_stock
+18. **mahal_list**: id, location_code, location_name, phone_number, tower, floor
+19. **user_activity_log**: id, timestamp, user_id, username, action, details, client_ip, user_agent
+20. **refresh_tokens**: id, user_id, token, expires_at, revoked, replaced_by_token, client_ip, user_agent
+21. **users**: id, username, password_hash, display_name, role, permissions, bim_user, bim_pass, keyos_user, keyos_pass, last_login, session_timeout, last_activity
+
+
 ## 10. Master Excel Koruması
 Şu dosya dokunulmazdır: `C:\Users\MUHAMMED-VEFA-IS\.gemini\antigravity\scratch\IT_Inventory\database\SQL_Server_Export_Final.xlsx`
 
@@ -283,5 +316,14 @@ Her iş sonunda şu tablo sunulacaktır:
 | Rollback provided | | |
 | User live validation pending | YES | User only |
 
+## 39. Spesifik Kodlar / Özel Kodlar Kuralı
+Özellikle çok zorlu, katmanlı (Frontend + Backend + 3rd Party API) veya "Tam Otomasyon" içeren "Baskılı/Sağlam Kod" (Golden Code) çalışmaları her zaman projenin `docs/OZEL_KODLAR.md` dosyasına referans olarak kaydedilir. Kullanıcı "Özel kodlarda kaydetmiştik bak" veya "Spesifik Kodlar" dediği anda ajanların hafızayı tazelemek için bakması gereken ilk yer bu `docs/OZEL_KODLAR.md` (veya `SPESİFİK_KODLAR.md`) dosyasıdır. Bu dosya, sistemin bozulması halinde hayat kurtaran kod yedeğidir.
+
+## 40. 🚨 3rd Party API ve BİM Entegrasyon Kuralı (KRİTİK UYARI)
+BİM gibi 3. Parti sistemlere Python ile istek atarken aşağıdaki iki kural ölümcüldür:
+1. **Parametre İsmi Doğruluğu:** `RunCommand` isteği gönderirken gönderilecek metin `Command` parametresiyle değil **`Commands`** (s harfiyle) gönderilmelidir. `Command` yazılırsa BİM sessizce başarılı döner ancak ajana BOŞ komut gönderir (Silent Failure).
+2. **URL Encode Boşluk Karakteri (%20 vs +):** Python varsayılan olarak boşlukları `+` yapar. Ancak BİM gibi legacy sistemler `+` işaretini geri boşluğa (space) dönüştüremez. `urllib.parse.urlencode` fonksiyonunda muhakkak `quote_via=urllib.parse.quote` kullanılarak boşlukların zorunlu olarak `%20` şeklinde kodlanması sağlanmalıdır. Aksi halde base64 komutlarınız hedef Linux makinesinde `echo+base64...` şeklinde bozulur.
+Detaylar ve örnek kod yapısı `docs/OZEL_KODLAR.md` dosyasında belgelenmiştir. Bu kuralı bozarsanız sistem sessizce patlar.
+
 **ANAYASANIN ÖZETİ:**
-Kanıtsız başarı yok, kapsam dışı değişiklik yok, görsel tasarıma dokunmak yok, SQL/auth izinsiz yok, sıfır çıplak SQL, önce rapor sonra minimal patch, atomik commit bütünlüğü, ortalıkta çöp bırakmak yok.
+Kanıtsız başarı yok, kapsam dışı değişiklik yok, görsel tasarıma dokunmak yok, SQL/auth izinsiz yok, sıfır çıplak SQL, önce rapor sonra minimal patch, atomik commit bütünlüğü, ortalıkta çöp bırakmak yok, 3rd party API parametreleri harfiyen doğru encode edilecek.
