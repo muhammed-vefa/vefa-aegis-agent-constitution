@@ -24,7 +24,6 @@ Aşağıdaki anayasa, sistemin "Hastane-Grade Production Sistemi" standartların
    - SQL schema/migration kullanıcı onayı olmadan YASAKTIR. Yeni tablo/kolon/index yok.
    - Auth/login/session/JWT değişikliği YASAKTIR.
    - API response şeklini (shape) değiştirmek YASAKTIR (Eskiden liste dönen yer obje dönemez).
-   - `git push --force`, `git reset --hard` gibi agresif komutlar YASAKTIR.
    - "Canlı test yaptım" iddiası YASAKTIR (Canlı test sadece kullanıcıya aittir).
 
 ## KATEGORİ 4: VERİTABANI VE GÜVENLİK
