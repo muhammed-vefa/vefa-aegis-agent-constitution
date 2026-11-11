@@ -26,7 +26,7 @@
 14. **Atomic Commit:** Backend'de API veya model değiştiyse, onu çağıran Frontend kodu da aynı scope ve aynı commit içinde düzeltilir. Yarım bırakılamaz.
 15. **Linter ve Format Uyumu:** Yapılan kod değişiklikleri projenin mevcut stil ve girinti kuralına birebir uyar. Dosyanın başka yerlerindeki formatlama değiştirilmez.
 16. **Bağımlılık (Dependency) Dondurma:** Mevcut kütüphanelerin versiyonları sabit kalır. Kritik açık veya özel istek olmadan upgrade yapılamaz.
-17. **UTF-8 Encoding Zorunluluğu:** Frontend, veritabanı ve terminal çıktılarında Türkçe karakter bozulmalarını önlemek için `encoding='utf-8'` açıkça belirtilir.
+17. **UTF-8 ve Karakter Bozulması Kesin Yasağı:** Python ve sistem scriptlerinde dosya okuma/yazma işlemlerinde `open(..., encoding='utf-8')` yazılması ZORUNLUDUR (Yazılmayan kod FAIL sayılır). Web/HTTP isteklerinde (requests vb.) asla otomatik `.text` kullanılmaz; veri `response.content.decode('utf-8', errors='replace')` ile güvenli çözülür. Frontend (HTML/JS), veritabanı ve terminal çıktılarında Türkçe karakterlerin bozulmasını önlemek için standart UTF-8 charset açıkça belirtilir. Dosya düzenlerken Türkçe karakterler (ğ, ş, ı, ö, ç, İ, Ğ, Ş, Ö, Ç) asla bozulamaz.
 18. **Frontend State ve Cache:** Veri güncellendiğinde tablo state'i invalid edilir ve taze veri çekilir. Kullanıcının bayat (stale) veri görmesi yasaktır.
 19. **Ortam İzolasyonu:** Canlı ortamda stack trace, traceback ve console çıktıları kullanıcının ekranına yansıtılmaz.
 20. **Feature Flag:** Büyük ve riskli modüller bir Feature Flag arkasına gizlenerek eklenir.
