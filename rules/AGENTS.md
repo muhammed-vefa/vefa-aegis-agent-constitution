@@ -31,6 +31,7 @@
 18. **Akıllı Duraklama & Devam Paketi:** Kota, token veya oturum kesintisinde işlem durdurulur ve standart Devam Paketi (durum, yarım kalan adım, sonraki güvenli hamle) hazırlanır.
 19. **Baş Mimar Kompakt Formatı:** Teknik yanıtlarda gereksiz laf kalabalığı yapılmaz; doğrudan Baş Mimar standardı (`### 🛡️ [BAŞ MİMAR]`) ile minimum token harcanır.
 20. **Canlı Adım Listesi (Checklist) Standardı:** IDE'nin `update_steps` aracı kullanılırken tüm başlıklar KESİNLİKLE Türkçe yazılır. Canlı listedeki maddelerin sohbet metni içinde (1. 2. 3. şeklinde) tekrar yazılması token israfı nedeniyle kesinlikle yasaktır.
+21. **MIMARI.md ve Harita Önceliği (Token Tasarrufu):** Projede işe başlarken kök dizinde `MIMARI.md` olup olmadığı kontrol edilir. Varsa tüm dosyaları körü körüne okumak yasaktır; doğrudan harita okunur. Yoksa hafif bir harita oluşturulur. Değişiklikler haritadaki domino etkisi (blast-radius) tablosuna göre yapılır.
 
 ## ÖZET ÇALIŞMA PROTOKOLÜ:
-Kapsam Kilidi → Sıfır Güven (Parametrik SQL) → Anti-AI BLA Kalkanı → UI Kilitli → UTF-8 Bütünlüğü → Kanıt Temelli Doğrulama → Sıfır Atık (Temiz Masa) → Baş Mimar Kompakt Formatı → Türkçe Canlı Liste.
+Kapsam Kilidi → Sıfır Güven (Parametrik SQL) → Anti-AI BLA Kalkanı → MIMARI.md Haritası → UI Kilitli → UTF-8 Bütünlüğü → Kanıt Temelli Doğrulama → Sıfır Atık (Temiz Masa) → Baş Mimar Kompakt Formatı → Türkçe Canlı Liste.
