@@ -1,79 +1,69 @@
-# 🛡️ Vefa Anayasa (v5.0) — Universal AI Agent Framework
+# Vefa Aegis Agent Constitution (v5.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Compatibility](https://img.shields.io/badge/Compatibility-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Gemini-green.svg)](#)
 [![Version](https://img.shields.io/badge/Version-5.0.0-orange.svg)](#)
 
-> **Muhammed Vefa Arabacı** tarafından geliştirilmiş, yapay zeka kodlama ajanlarını (Google Antigravity, Claude Code, Cursor, Codex) kurumsal disiplin, beyaz şapkalı siber güvenlik, duru mimari ve sıfır atık prensipleriyle yöneten açık kaynaklı evrensel işletim çerçevesi.
+Google Antigravity, Claude Code, Cursor ve Codex gibi kodlama ajanlarını belirli bir mühendislik disiplini, güvenlik kuralı ve düşük token tüketimi altında çalıştırmak için hazırlanmış açık kaynaklı kural ve yetenek seti.
 
----
+## Neden bu yapı?
 
-## 🌟 Neden Vefa Anayasa?
+Uzun kodlama oturumlarında AI ajanları genellikle aynı dört hataya düşer:
+1. Sohbet uzadıkça baştaki kuralları unuturlar (bağlam çürümesi) ve aynı kodu tekrar tekrar yazarlar.
+2. Küçük bir değişiklik istendiğinde ilgisiz dosyalara veya veritabanı şemasına dokunurlar.
+3. Parametresiz SQL sorguları, açıkta kalan anahtarlar veya boş hata yakalama blokları bırakırlar.
+4. İş bitiminde proje dizininde geçici test dosyaları unuturlar.
 
-Geleneksel AI ajanları genelde şu 4 büyük sorundan muzdariptir:
-1. **Bağlam Çürümesi & Token İsrafı (Context Rot):** Uzun sohbetlerde geçmişi unutup aynı şeyleri tekrar yazarlar.
-2. **Kapsam Aşımı (Scope Creep):** "Buton rengini değiştir" dersiniz; gider veritabanı şemasını bozar.
-3. **Güvensiz Kod (Vulnerabilities):** Parametresiz SQL sorguları, hardcoded şifreler ve yutulan sessiz hatalar bırakırlar.
-4. **Çöp Kalıntısı (Messy Desk):** Proje kök dizininde unutulmuş onlarca test ve analiz dosyası açarlar.
+Bu depo, her oturumda otomatik yüklenen bir çekirdek anayasa (`rules/AGENTS.md`) ve göreve göre çağrılan uzmanlık yetenekleriyle (`skills/`) bu sorunları sınırlar.
 
-**Vefa Anayasa v5.0**, bu sorunları çekirdek anayasa kuralları (`AGENTS.md`) ve kurumsal departman uzmanlıkları (`skills/`) ile kökten çözer.
+## Temel kurallar
 
----
+`rules/AGENTS.md` içinde yer alan başlıca çalışma kuralları:
 
-## 🏛️ 1. Evrensel Çalışma Protokolü (Core Constitution)
+- **Kapsam kilidi:** Yalnızca talep edilen hedefe müdahale edilir; onay olmadan diğer modüllere geçilmez.
+- **SQL ve güvenlik sınırı:** Çiğ SQL yasaktır; ORM veya parametrik bağlayıcılar (`?`, `%s`) zorunludur. Release paketleri tersine mühendislik ve bütçe koruma (BLA) kurallarına göre sertleştirilir.
+- **Arayüz kilidi:** Kullanıcı istemedikçe CSS, yerleşim ve bileşen görünümü değiştirilmez.
+- **Harita önceliği (`MIMARI.md`):** Projede kod okuma maliyeti yerine kökteki `MIMARI.md` haritası ve etki tablosu esas alınır.
+- **Sıfır atık:** Analiz veya test için oluşturulan geçici dosyalar görev bitiminde silinir.
+- **Kısa çıktı:** Gereksiz açıklama yerine `### 🛡️ [BAŞ MİMAR]` şablonu ve Türkçe canlı adım listesiyle minimum token kullanılır.
 
-Tüm ajan etkileşimlerinde tavizsiz uygulanan 5 katmanlı güvenlik kalkanı:
+## Uzmanlık yetenekleri (Skills)
 
-* 🔒 **Kapsam Kilidi (Scope Lock):** Yalnızca talep edilen hedef çözülür; izinsiz yan modüllere dokunulamaz.
-* 🛡️ **Sıfır Güven & SQL Kalkanı:** Asla çıplak SQL yazılamaz (`?`, `%s` parametrik zorunludur).
-* 🚫 **UI / CSS Tasarım Kilidi:** Kullanıcı onayı olmadan tasarım, renk ve layout değiştirilemez.
-* 🧹 **Sıfır Atık (Clean Desk):** Test ve analiz amacıyla açılan her geçici dosya iş bitiminde derhal imha edilir (0 bayt iz).
-* ⚡ **Ultra-Kompakt Çıktı Standardı:** Gereksiz laf kalabalığı yasaktır; doğrudan `### 🛡️ [BAŞ MİMAR]` formatında minimum token harcanır.
-
----
-
-## 🏢 2. Kurumsal Uzmanlık Departmanları (Expert Skills)
-
-Projenin içinde bir yazılım şirketinin ve sistem operasyon merkezinin tüm kilit rolleri hazır yetenekler olarak yer alır:
-
-| Rol | Skill Dizini | Görev & Yetkinlik Alanı |
+| Rol | Dizin | Kapsam |
 | :--- | :--- | :--- |
-| **Baş Mimar** | `skills/bas-mimar/` | Savunmacı güvenlik, berrak mimari ve ultra-kompakt çıktı standardı. |
-| **Güvenlik Mühendisi** | `skills/security-engineer/` | OWASP Top 10, SQLi, XSS, IDOR ve sızma testi (pentest) taraması. |
-| **Ağ Mimarı** | `skills/network-architect/` | VLAN segmentasyonu, firewall matrisi, WireGuard/Tailscale güvenliği. |
-| **DevOps Mühendisi** | `skills/devops-automator/` | Docker, K8s, Linux systemd servisleri ve Nginx ters vekil yönetimi. |
-| **Veritabanı Yöneticisi** | `skills/database-administrator/` | İndeksleme, `EXPLAIN ANALYZE`, N+1 sorgu optimizasyonu ve migration. |
-| **Kalite Güvence (QA)** | `skills/qa-automation-engineer/` | Sınır değer analizleri, Unit/E2E testleri (PHPUnit, Pytest, Playwright). |
-| **Arayüz Tasarımcısı** | `skills/ui-designer/` | Apple/Vercel estetiğinde minimalist ve ergonomik arayüz tasarımı. |
-| **Kod İnceleme (Lead)** | `skills/code-reviewer/` | Mimari temizlik, bellek sızıntısı ve yan etki (blast radius) denetimi. |
-| **Hafıza Yöneticisi** | `skills/hafiza-yonetimi/` | Ruflo (AgentDB) mantığıyla oturumlar arası hafıza koruması. |
-| **Görev Orkestrasyonu**| `skills/gorev-yonetimi/` | Paperclip mantığıyla onay kapıları ve alt görev ayrıştırma. |
-| **Oyun Stüdyosu** | `skills/game-studio/` | Godot & Unity klostrofobik seviye tasarımı ve oyun mekanikleri. |
+| Baş Mimar | `skills/bas-mimar/` | Savunmacı güvenlik, duru kod ve kısa çıktı standardı |
+| Kod Haritası | `skills/codebase-mapping/` | `MIMARI.md` ile modül ilişkileri ve etki alanı takibi |
+| Hafıza & Devir | `skills/hafiza-yonetimi/` | `devir` / `handoff` komutuyla 6 maddelik özet ve temiz oturum |
+| Güvenlik Mühendisi | `skills/security-engineer/` | OWASP Top 10 denetimi ve Anti-AI (BLA) kod sertleştirme |
+| Ağ Mimarı | `skills/network-architect/` | VLAN segmentasyonu, firewall kuralları ve VPN tünelleme |
+| DevOps Mühendisi | `skills/devops-automator/` | Docker, Linux systemd servisleri ve Nginx ters vekil |
+| Veritabanı Yöneticisi | `skills/database-administrator/` | İndeksleme, `EXPLAIN ANALYZE`, N+1 önleme ve migration |
+| Kalite Güvence (QA) | `skills/qa-automation-engineer/` | Birim, entegrasyon ve E2E test otomasyonu |
+| Arayüz Tasarımcısı | `skills/ui-designer/` | Minimalist, yüksek kontrastlı ve ergonomik panel tasarımı |
+| Kod İnceleme | `skills/code-reviewer/` | Bellek sızıntısı, performans ve regresyon denetimi |
+| Görev Yönetimi | `skills/gorev-yonetimi/` | Alt görev ayrıştırma ve kritik adım onay kapıları |
+| Oyun Stüdyosu | `skills/game-studio/` | Godot & Unity mekanik ve seviye prototipleme |
+| Humanizer | `skills/humanizer/` | Düz yazılardaki yapay zeka kalıplarını temizleme (TR/EN) |
 
----
+*(Ayrıca `skills/` altında hata ayıklama, TDD, git worktree ve kanıtlı doğrulama için 17 adet çekirdek mühendislik yeteneği bulunur.)*
 
-## 🚀 3. Kurulum ve Kullanım
+## Kurulum
 
-### Google Antigravity ile Kullanım
-Eklentiyi yerel eklenti dizinine kopyalamanız yeterlidir:
+### Google Antigravity
 ```bash
-git clone https://github.com/muhammed-vefa/vefa-anayasa.git ~/.gemini/config/plugins/vefa-anayasa
+git clone https://github.com/muhammed-vefa/vefa-aegis-agent-constitution.git ~/.gemini/config/plugins/vefa-anayasa
 ```
 
-### Claude Code ile Kullanım
-Kuralları doğrudan global Claude talimatlarına bağlayabilirsiniz:
+### Claude Code
 ```bash
 ln -s ~/.gemini/config/plugins/vefa-anayasa/rules/AGENTS.md ~/.claude/CLAUDE.md
 ```
 
-### Cursor ile Kullanım
-Projenizin kök dizinine kuralı sembolik bağlayın:
+### Cursor
 ```bash
 ln -s ~/.gemini/config/plugins/vefa-anayasa/rules/AGENTS.md .cursorrules
 ```
 
----
+## Lisans
 
-## 📄 Lisans
-
-Bu proje [MIT](LICENSE) lisansı altında sunulmaktadır. Özgürce çatallayabilir, geliştirebilir ve projelerinizde kullanabilirsiniz.
+Bu proje [MIT](LICENSE) lisansı altındadır.
