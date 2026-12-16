@@ -34,7 +34,7 @@ Bu depo, her oturumda otomatik yüklenen bir çekirdek anayasa (`rules/AGENTS.md
 | Baş Mimar | `skills/bas-mimar/` | Savunmacı güvenlik, duru kod ve kısa çıktı standardı |
 | Kod Haritası | `skills/codebase-mapping/` | `MIMARI.md` ile modül ilişkileri ve etki alanı takibi |
 | Hafıza & Devir | `skills/hafiza-yonetimi/` | `devir` / `handoff` komutuyla 6 maddelik özet ve temiz oturum |
-| Güvenlik Mühendisi | `skills/security-engineer/` | OWASP Top 10 denetimi ve Anti-AI (BLA) kod sertleştirme |
+| Güvenlik Mühendisi | `skills/security-engineer/` | OWASP 2025, 30+ AI zafiyeti, Anti-AI (BLA) kalkanı ve 12 araçlı `CEPHANELIK.md` kataloğu |
 | Ağ Mimarı | `skills/network-architect/` | VLAN segmentasyonu, firewall kuralları ve VPN tünelleme |
 | DevOps Mühendisi | `skills/devops-automator/` | Docker, Linux systemd servisleri ve Nginx ters vekil |
 | Veritabanı Yöneticisi | `skills/database-administrator/` | İndeksleme, `EXPLAIN ANALYZE`, N+1 önleme ve migration |
